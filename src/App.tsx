@@ -1,40 +1,39 @@
-import { lazy, Suspense } from 'react'
 import ScrollProgress from './components/ScrollProgress'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import TrustedBy from './components/TrustedBy'
-import About from './components/About'
-import Services from './components/Services'
+import Manifesto from './components/Manifesto'
+import Marquee from './components/Marquee'
+import Numbers from './components/Numbers'
+import Cases from './components/Cases'
+import Process from './components/Process'
+import BeyondUX from './components/BeyondUX'
 import Testimonials from './components/Testimonials'
-import Contact from './components/Contact'
+import About from './components/About'
+import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
-
-// Abaixo da dobra e mais pesado (framer-motion + carrossel + mockup de
-// celular) — carregado em um chunk separado para não atrasar a primeira
-// renderização da Hero.
-const BeyondUX = lazy(() => import('./components/BeyondUX'))
 
 export default function App() {
   return (
     <>
       <a
-        href="#hero"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--color-text)] focus:px-4 focus:py-2 focus:text-[var(--color-bg)]"
+        href="#cases"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black"
       >
-        Pular para o conteúdo principal
+        Pular para os cases
       </a>
       <ScrollProgress />
       <Nav />
       <main>
         <Hero />
-        <TrustedBy />
-        <About />
-        <Services />
-        <Suspense fallback={null}>
-          <BeyondUX />
-        </Suspense>
+        <Manifesto />
+        <Marquee />
+        <Numbers />
+        <Cases />
+        <Process />
+        <BeyondUX />
         <Testimonials />
-        <Contact />
+        <About />
+        <FinalCTA />
       </main>
       <Footer />
     </>

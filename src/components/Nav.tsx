@@ -1,77 +1,59 @@
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useActiveSection } from '../lib/useActiveSection'
+import { scrollToId } from '../lib/scroll'
 
 const LINKS = [
+  { id: 'cases', label: 'Cases' },
   { id: 'sobre', label: 'Sobre' },
-  { id: 'servicos', label: 'Serviços' },
+  { id: 'como-trabalho', label: 'Como trabalho' },
   { id: 'contato', label: 'Contato' },
 ]
-
 const SECTION_IDS = ['hero', ...LINKS.map((l) => l.id)]
 
+/** Navegação em pílula flutuante, como no Figma. */
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection(SECTION_IDS)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleClick = (id: string) => {
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     setOpen(false)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    scrollToId(e, id)
   }
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled ? 'bg-[var(--color-bg)]/80 backdrop-blur-md border-b border-[var(--color-border)]' : 'bg-transparent'
-      }`}
-    >
-      <nav className="container-page flex h-16 items-center justify-between">
-        <a
-          href="#hero"
-          onClick={(e) => {
-            e.preventDefault()
-            handleClick('hero')
-          }}
-          className="font-semibold tracking-tight text-[var(--color-text)] focus-visible:outline-offset-4"
-          aria-label="Voltar ao topo — Daniel Lourenço Domingos"
-        >
-          DLD<span className="text-[var(--color-accent)]">.</span>
+    <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
+      <nav
+        aria-label="Principal"
+        className={`flex w-full items-center gap-1 rounded-full border p-1.5 pl-5 backdrop-blur-md transition-colors duration-300 md:w-auto ${
+          scrolled ? 'border-[var(--color-line-strong)] bg-[#0e0e12]/80' : 'border-[var(--color-line)] bg-[#0e0e12]/50'
+        }`}
+      >
+        <a href="#hero" onClick={(e) => go(e, 'hero')} className="mr-3 font-display text-[15px] font-bold tracking-tight whitespace-nowrap">
+          Daniel Domingos
         </a>
 
-        {/* Lei de Hick: poucas opções, decisão rápida */}
-        <ul className="hidden items-center gap-1 md:flex">
-          {LINKS.map((link) => (
-            <li key={link.id}>
+        <ul className="hidden items-center md:flex">
+          {LINKS.map((l) => (
+            <li key={l.id}>
               <a
-                href={`#${link.id}`}
-                onClick={(e) => {
-                  e.preventDefault()
-                  handleClick(link.id)
-                }}
-                aria-current={active === link.id ? 'true' : undefined}
-                className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-                  active === link.id
-                    ? 'text-[var(--color-text)]'
-                    : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
+                href={`#${l.id}`}
+                onClick={(e) => go(e, l.id)}
+                aria-current={active === l.id ? 'true' : undefined}
+                className={`rounded-full px-3 py-2 text-sm transition-colors ${
+                  active === l.id ? 'text-[var(--color-text)]' : 'text-[var(--color-muted)] hover:text-[var(--color-text)]'
                 }`}
               >
-                {active === link.id && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-[var(--color-surface-2)] border border-[var(--color-border-strong)]"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
-                )}
-                <span className="relative">{link.label}</span>
+                {l.label}
               </a>
             </li>
           ))}
@@ -79,48 +61,39 @@ export default function Nav() {
 
         <a
           href="#contato"
-          onClick={(e) => {
-            e.preventDefault()
-            handleClick('contato')
-          }}
-          className="hidden rounded-full bg-[var(--color-text)] px-5 py-2.5 text-sm font-medium text-[var(--color-bg)] transition-transform hover:scale-[1.03] md:inline-block"
+          onClick={(e) => go(e, 'contato')}
+          className="ml-2 hidden rounded-full bg-white px-4 py-2 text-sm font-medium text-[var(--color-bg)] transition-colors hover:bg-[#e6e6ea] md:inline-flex"
         >
           Vamos conversar
         </a>
 
-        {/* Alvo de toque generoso (Lei de Fitts) para abrir o menu mobile */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="grid h-11 w-11 place-items-center rounded-full border border-[var(--color-border)] text-[var(--color-text)] md:hidden"
-          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={open}
+          aria-controls="menu-mobile"
+          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          className="ml-auto grid h-9 w-9 place-items-center rounded-full md:hidden"
         >
-          {open ? <X size={20} /> : <Menu size={20} />}
+          {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </nav>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-bg)] md:hidden"
+            id="menu-mobile"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="absolute inset-x-4 top-16 rounded-3xl border border-[var(--color-line-strong)] bg-[#0e0e12]/95 p-3 backdrop-blur-md md:hidden"
           >
-            <ul className="container-page flex flex-col gap-1 py-3">
-              {LINKS.map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      handleClick(link.id)
-                    }}
-                    className="block rounded-lg px-3 py-3 text-base text-[var(--color-text)]"
-                  >
-                    {link.label}
+            <ul className="flex flex-col">
+              {LINKS.map((l) => (
+                <li key={l.id}>
+                  <a href={`#${l.id}`} onClick={(e) => go(e, l.id)} className="block rounded-2xl px-4 py-3 text-base">
+                    {l.label}
                   </a>
                 </li>
               ))}
