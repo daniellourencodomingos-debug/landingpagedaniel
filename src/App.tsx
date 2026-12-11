@@ -1,6 +1,7 @@
 import ScrollProgress from './components/ScrollProgress'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import TrustedBy from './components/TrustedBy'
 import Manifesto from './components/Manifesto'
 import Marquee from './components/Marquee'
 import Numbers from './components/Numbers'
@@ -24,6 +25,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <TrustedBy />
         <Manifesto />
         <Marquee />
         <Numbers />

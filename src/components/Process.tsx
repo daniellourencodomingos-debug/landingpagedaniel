@@ -4,7 +4,7 @@ import { SectionHeader, TwoTone } from './ui'
 const STEPS = [
   ['Entender', 'Pesquisa e conversas com quem usa, para entender o problema certo.'],
   ['Estruturar', 'Fluxos e arquitetura de informação antes das telas.'],
-  ['Desenhar', 'Interfaces criativas e consistentes, apoiadas em design system.'],
+  ['Desenhar', 'Interfaces criativas, consistentes e pensadas para quem usa.'],
   ['Entregar', 'Protótipo navegável, handoff claro e IA para acelerar a entrega.'],
 ]
 
