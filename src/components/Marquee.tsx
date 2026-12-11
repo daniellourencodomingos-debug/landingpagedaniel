@@ -1,4 +1,4 @@
-const ITEMS = ['UX design', 'Design systems', 'Produto B2B', 'IA no fluxo']
+const ITEMS = ['UX/UI design', 'Criatividade', 'Design systems', 'IA no processo', 'Prototipação']
 
 /** Faixa que corre na horizontal, separando o manifesto dos números. */
 export default function Marquee() {

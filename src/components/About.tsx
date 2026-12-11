@@ -2,7 +2,7 @@ import danielPortrait from '../assets/daniel-portrait-hero.jpg'
 import RevealOnScroll from './RevealOnScroll'
 import { TwoTone } from './ui'
 
-const PATH = ['Arte-finalista', 'Designer de marketing', 'UX designer']
+const PATH = ['Arte-finalista', 'Designer de marketing', 'UX/UI designer']
 
 export default function About() {
   return (
@@ -24,14 +24,15 @@ export default function About() {
         <RevealOnScroll delay={0.08}>
           <p className="eyebrow">05 · Quem é o Daniel?</p>
           <h2 className="display mt-4 text-4xl sm:text-5xl lg:text-[56px]">
-            <TwoTone strong="De arte-finalista" soft="a UX designer." />
+            <TwoTone strong="De arte-finalista" soft="a UX/UI designer." />
           </h2>
           <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-[var(--color-muted)]">
-            São 12 anos em tecnologia. Comecei como arte-finalista, passei pelo design de marketing e hoje desenho
-            produtos digitais B2B, com foco em sistemas complexos, design systems e IA no fluxo de trabalho.
+            São 12 anos em tecnologia. Comecei como arte-finalista, passei pelo design de marketing e hoje sou UX/UI
+            designer de produtos digitais. Essa trajetória me deu um olhar criativo e visual que levo para cada projeto.
           </p>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[var(--color-muted)]">
-            Formação em design e publicidade, bacharelado em marketing, pós-graduação em UX e certificação Google UX.
+            Tenho duas pós-graduações, uma delas em UX Design, bacharelado em marketing, cursos de design e publicidade
+            e o certificado de UX do Google. Estou sempre atualizado com tecnologia e IA.
           </p>
           <ol className="mt-9 flex flex-wrap items-center gap-2" aria-label="Trajetória">
             {PATH.map((step, i) => (

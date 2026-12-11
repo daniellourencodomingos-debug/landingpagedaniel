@@ -1,10 +1,10 @@
 import RevealOnScroll from './RevealOnScroll'
 
 const STATS = [
-  ['12', 'anos em tecnologia, do gráfico ao produto digital'],
-  ['B2B', 'produtos SaaS com regras de negócio complexas'],
-  ['DS', 'design systems, do token ao componente'],
-  ['IA', 'no fluxo de pesquisa, protótipo e código'],
+  ['12', 'anos em tecnologia e design'],
+  ['2', 'pós-graduações, uma delas em UX Design'],
+  ['DS', 'design systems consistentes e escaláveis'],
+  ['IA', 'sempre atualizado com as ferramentas novas'],
 ]
 
 export default function Numbers() {

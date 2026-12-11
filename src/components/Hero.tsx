@@ -40,19 +40,19 @@ export default function Hero() {
       <motion.div variants={container} initial="hidden" animate="show" className="container-page w-full pb-24 pt-36">
         <motion.p variants={item} className="eyebrow flex items-center gap-2.5">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-green)]" aria-hidden="true" />
-          UX/UI designer · 12 anos · produto B2B · design systems
+          UX/UI designer · 12 anos em tecnologia
         </motion.p>
 
         <motion.h1 variants={item} className="display mt-7 max-w-4xl text-[44px] leading-[0.98] sm:text-7xl lg:text-[92px]">
-          Transformo complexidade
+          Design criativo
           <span className="animate-caret text-[var(--color-blue)]" aria-hidden="true">_</span>
           <br />
-          <span className="text-[var(--color-faint)]">em clareza.</span>
+          <span className="text-[var(--color-faint)]">para produtos digitais.</span>
         </motion.h1>
 
         <motion.p variants={item} className="mt-7 max-w-xl text-lg leading-relaxed text-[var(--color-muted)] sm:text-xl">
-          Desenho interfaces para produtos B2B complexos, com design system e IA no fluxo de trabalho para entregar
-          resultado de negócio mais rápido.
+          Sou Daniel, UX/UI designer. Crio produtos digitais claros e bonitos, unindo pesquisa, criatividade e as
+          ferramentas de IA mais atuais.
         </motion.p>
 
         <motion.div variants={item} className="mt-10 flex flex-wrap gap-3">

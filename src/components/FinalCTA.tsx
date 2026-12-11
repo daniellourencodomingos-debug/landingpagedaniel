@@ -15,9 +15,9 @@ export default function FinalCTA() {
       <RevealOnScroll className="container-page text-center">
         <p className="eyebrow">06 · Contato</p>
         <h2 className="display mx-auto mt-6 max-w-4xl text-5xl sm:text-7xl lg:text-[96px] lg:leading-[0.98]">
-          Vamos conversar
+          Vamos criar
           <br />
-          <span className="text-[var(--color-faint)]">sobre o seu produto?</span>
+          <span className="text-[var(--color-faint)]">algo juntos?</span>
         </h2>
         <div className="mt-12 flex flex-wrap justify-center gap-3">
           <a

@@ -23,7 +23,7 @@ const FRONTS = [
   {
     tag: 'IA',
     title: 'Design com IA',
-    text: 'Fluxos com agentes e ferramentas de IA para pesquisar, prototipar e construir.',
+    text: 'Uso as ferramentas de IA mais atuais para pesquisar, prototipar e até colocar projetos no ar.',
     link: { href: PETSHOP_REEL_URL, label: 'Ver animação feita com IA' },
   },
 ]
@@ -36,8 +36,8 @@ export default function BeyondUX() {
       <div className="container-page">
         <SectionHeader
           eyebrow="03 · Além do UX"
-          title={<TwoTone strong="Motion, redes sociais" soft="e IA." />}
-          aside="Frentes paralelas que alimentam o olhar de produto."
+          title={<TwoTone strong="Criatividade" soft="além do UX." />}
+          aside="Motion, redes sociais e IA alimentam meu olhar de produto."
         />
 
         <div className="mt-16 grid gap-4 md:grid-cols-3">

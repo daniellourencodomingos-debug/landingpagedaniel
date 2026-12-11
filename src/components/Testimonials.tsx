@@ -15,7 +15,7 @@ export default function Testimonials() {
   return (
     <section id="depoimentos" aria-label="Depoimentos" className="scroll-mt-24 py-28">
       <div className="container-page">
-        <SectionHeader eyebrow="04 · Depoimentos" title="Quem trabalhou junto." />
+        <SectionHeader eyebrow="04 · Depoimentos" title="Quem trabalhou comigo." />
         <div className="mt-16 grid gap-4 md:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
             <RevealOnScroll key={i} delay={i * 0.06} className="h-full">

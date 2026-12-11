@@ -2,17 +2,17 @@ import RevealOnScroll from './RevealOnScroll'
 import { SectionHeader, TwoTone } from './ui'
 
 const STEPS = [
-  ['Entender', 'Pesquisa, contexto de negócio e conversas com quem usa, para achar o problema certo.'],
-  ['Estruturar', 'Fluxos, arquitetura de informação e regras de negócio antes de qualquer tela.'],
-  ['Desenhar', 'Interface e design system juntos, com componentes prontos para escalar.'],
-  ['Entregar com IA', 'Protótipo navegável, handoff claro e código com vibe coding quando faz sentido.'],
+  ['Entender', 'Pesquisa e conversas com quem usa, para entender o problema certo.'],
+  ['Estruturar', 'Fluxos e arquitetura de informação antes das telas.'],
+  ['Desenhar', 'Interfaces criativas e consistentes, apoiadas em design system.'],
+  ['Entregar', 'Protótipo navegável, handoff claro e IA para acelerar a entrega.'],
 ]
 
 export default function Process() {
   return (
     <section id="como-trabalho" aria-label="Como trabalho" className="scroll-mt-24 py-28">
       <div className="container-page">
-        <SectionHeader eyebrow="02 · Como trabalho" title={<TwoTone strong="Do problema à entrega," soft="sem perder o critério." />} />
+        <SectionHeader eyebrow="02 · Como trabalho" title={<TwoTone strong="Como eu trabalho," soft="do começo ao fim." />} />
         <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(([title, text], i) => (
             <RevealOnScroll key={title} delay={i * 0.06} as="div" className="h-full">

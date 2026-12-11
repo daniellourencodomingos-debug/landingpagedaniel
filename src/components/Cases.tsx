@@ -35,8 +35,8 @@ export default function Cases() {
       <div className="container-page">
         <SectionHeader
           eyebrow="01 · Trabalhos selecionados"
-          title={<TwoTone strong="Problemas complexos," soft="resolvidos com clareza." />}
-          aside="Uma seleção de projetos em produtos digitais, do problema de negócio à interface entregue."
+          title={<TwoTone strong="Alguns projetos," soft="do problema à solução." />}
+          aside="Cases de UX/UI com pesquisa, processo e interface final."
         />
 
         <div className="mt-16 grid gap-5 md:grid-cols-2">
