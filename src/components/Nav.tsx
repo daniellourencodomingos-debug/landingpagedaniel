@@ -6,8 +6,8 @@ import { scrollToId } from '../lib/scroll'
 
 const LINKS = [
   { id: 'cases', label: 'Cases' },
-  { id: 'sobre', label: 'Sobre' },
   { id: 'como-trabalho', label: 'Como trabalho' },
+  { id: 'sobre', label: 'Sobre' },
   { id: 'contato', label: 'Contato' },
 ]
 const SECTION_IDS = ['hero', ...LINKS.map((l) => l.id)]

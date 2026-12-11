@@ -7,7 +7,6 @@ import Numbers from './components/Numbers'
 import Cases from './components/Cases'
 import Process from './components/Process'
 import BeyondUX from './components/BeyondUX'
-import Testimonials from './components/Testimonials'
 import About from './components/About'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
@@ -31,7 +30,6 @@ export default function App() {
         <Cases />
         <Process />
         <BeyondUX />
-        <Testimonials />
         <About />
         <FinalCTA />
       </main>

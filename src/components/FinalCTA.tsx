@@ -1,6 +1,6 @@
 import { MessageCircle } from 'lucide-react'
 import { WHATSAPP_URL } from '../lib/contact'
-import { LINKEDIN_URL } from '../lib/links'
+import { EMAIL, LINKEDIN_URL } from '../lib/links'
 import RevealOnScroll from './RevealOnScroll'
 import { Button } from './ui'
 
@@ -13,7 +13,7 @@ export default function FinalCTA() {
         aria-hidden="true"
       />
       <RevealOnScroll className="container-page text-center">
-        <p className="eyebrow">06 · Contato</p>
+        <p className="eyebrow">05 · Contato</p>
         <h2 className="display mx-auto mt-6 max-w-4xl text-5xl sm:text-7xl lg:text-[96px] lg:leading-[0.98]">
           Vamos criar
           <br />
@@ -29,6 +29,9 @@ export default function FinalCTA() {
             <MessageCircle size={16} aria-hidden="true" />
             Chamar no WhatsApp
           </a>
+          <Button href={`mailto:${EMAIL}`} variant="secondary">
+            Enviar e-mail
+          </Button>
           <Button href={LINKEDIN_URL} variant="secondary" external>
             Ver LinkedIn
           </Button>

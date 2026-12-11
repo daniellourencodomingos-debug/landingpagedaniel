@@ -22,7 +22,7 @@ export default function About() {
         </RevealOnScroll>
 
         <RevealOnScroll delay={0.08}>
-          <p className="eyebrow">05 · Quem é o Daniel?</p>
+          <p className="eyebrow">04 · Quem é o Daniel?</p>
           <h2 className="display mt-4 text-4xl sm:text-5xl lg:text-[56px]">
             <TwoTone strong="De arte-finalista" soft="a UX/UI designer." />
           </h2>

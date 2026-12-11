@@ -51,8 +51,8 @@ export default function Hero() {
         </motion.h1>
 
         <motion.p variants={item} className="mt-7 max-w-xl text-lg leading-relaxed text-[var(--color-muted)] sm:text-xl">
-          Sou Daniel, UX/UI designer. Crio produtos digitais claros e bonitos, unindo pesquisa, criatividade e as
-          ferramentas de IA mais atuais.
+          Sou Daniel. Crio produtos digitais claros e bonitos, unindo pesquisa, criatividade e as ferramentas de IA
+          mais atuais.
         </motion.p>
 
         <motion.div variants={item} className="mt-10 flex flex-wrap gap-3">

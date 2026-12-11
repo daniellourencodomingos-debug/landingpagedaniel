@@ -3,7 +3,7 @@ import RevealOnScroll from './RevealOnScroll'
 const STATS = [
   ['12', 'anos em tecnologia e design'],
   ['2', 'pós-graduações, uma delas em UX Design'],
-  ['DS', 'design systems consistentes e escaláveis'],
+  ['3', 'frentes criativas: UX/UI, motion e redes sociais'],
   ['IA', 'sempre atualizado com as ferramentas novas'],
 ]
 
