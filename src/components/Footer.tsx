@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-[var(--color-line)]">
       <div className="container-page flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-[var(--color-muted)]">
-        <p>© {new Date().getFullYear()} Daniel Lourenço Domingos</p>
+        <p>© {new Date().getFullYear()} DanDesignUX · Daniel Lourenço Domingos</p>
         <nav aria-label="Redes" className="flex gap-6">
           {LINKS.map((l) => (
             <a

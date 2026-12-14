@@ -38,8 +38,8 @@ export default function Nav() {
           scrolled ? 'border-[var(--color-line-strong)] bg-[#0e0e12]/80' : 'border-[var(--color-line)] bg-[#0e0e12]/50'
         }`}
       >
-        <a href="#hero" onClick={(e) => go(e, 'hero')} className="mr-3 font-display text-[15px] font-bold tracking-tight whitespace-nowrap">
-          Daniel Domingos
+        <a href="#hero" onClick={(e) => go(e, 'hero')} className="mr-3 font-display text-[15px] font-bold tracking-tight whitespace-nowrap" aria-label="DanDesignUX, voltar ao início">
+          DanDesign<span className="text-[var(--color-blue)]">UX</span>
         </a>
 
         <ul className="hidden items-center md:flex">
